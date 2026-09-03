@@ -1,0 +1,15 @@
+import { useContext } from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
+
+export default function PublicRoute() {
+  const auth = useContext(AuthContext);
+  const token = localStorage.getItem("token") || localStorage.getItem("userToken") || auth?.token;
+
+  // If user is already logged in, redirect away from public pages to Home
+  if (token) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <Outlet />;
+}
